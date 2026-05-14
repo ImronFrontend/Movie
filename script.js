@@ -1,5 +1,5 @@
-const API_KEY = "c65fcde9&";
-const BASE_URL = `http://www.omdbapi.com/?apikey=${API_KEY}`;
+const API_KEY = "c65fcde9";
+const BASE_URL = `https://www.omdbapi.com/?apikey=${API_KEY}`;
 
 const elLoading = document.querySelector(".loading");
 const elList = document.querySelector(".cards");
