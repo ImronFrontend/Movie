@@ -3,8 +3,6 @@ const BASE_URL = `http://www.omdbapi.com/?apikey=${API_KEY}`;
 
 const elLoading = document.querySelector(".loading");
 const elList = document.querySelector(".cards");
-const elForm = document.querySelector(".search-form");
-const elInput = document.querySelector(".search-input");
 
 const getData = (url) => {
   elLoading.innerHTML = "Loading...";
@@ -21,14 +19,6 @@ const getData = (url) => {
       elLoading.innerHTML = "";
     });
 };
-
-elForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const query = elInput.value.trim();
-  if (query) {
-    getData(`${BASE_URL}&s=${query}`);
-  }
-});
 
 // Initial load
 getData(`${BASE_URL}&s=Spider`);
