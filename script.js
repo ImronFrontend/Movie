@@ -20,8 +20,11 @@ const getData = (url) => {
     });
 };
 
-// Initial load
-getData(`${BASE_URL}&s=Spider`);
+// Initial load with random movie
+const searchTerms = ["Batman", "Spider", "Matrix", "Avenger", "Interstellar", "Star Wars", "Joker", "Inception", "Titanic", "Godfather"];
+const randomTerm = searchTerms[Math.floor(Math.random() * searchTerms.length)];
+
+getData(`${BASE_URL}&s=${randomTerm}`);
 function showData(movies) {
   elList.innerHTML = "";
   if(movies.Response === "True") {
