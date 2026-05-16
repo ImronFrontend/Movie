@@ -3,6 +3,8 @@ const BASE_URL = `https://www.omdbapi.com/?apikey=${API_KEY}`;
 
 const elLoading = document.querySelector(".loading");
 const elList = document.querySelector(".cards");
+const elSearchForm = document.querySelector("#search-form");
+const elSearchInput = document.querySelector("#search-input");
 
 const getData = (url) => {
   elLoading.innerHTML = "Loading...";
@@ -25,6 +27,16 @@ const searchTerms = ["Batman", "Spider", "Matrix", "Avenger", "Interstellar", "S
 const randomTerm = searchTerms[Math.floor(Math.random() * searchTerms.length)];
 
 getData(`${BASE_URL}&s=${randomTerm}`);
+
+elSearchForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const query = elSearchInput.value.trim();
+  if (query) {
+    getData(`${BASE_URL}&s=${query}`);
+    elSearchInput.value = "";
+  }
+});
+
 function showData(movies) {
   elList.innerHTML = "";
   if(movies.Response === "True") {
